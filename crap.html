@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>مبادئ CRAP التفاعلية | UX Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <section class="page-hero-compact">
+    <div class="container">
+      <span class="hero-badge"><span class="hero-dot"></span> مهمة طالب 3 • تجربة تفاعلية</span>
+      <h1>مبادئ التصميم البصري CRAP</h1>
+      <p>اضغط على أي مبدأ لتشغيله أو تعطيله وشاهد كيف يتغيّر وضوح وسهولة استخدام البطاقات فورًا.</p>
+    </div>
+  </section>
+
+  <main class="section-block">
+    <div class="container">
+      <div class="crap-controls">
+        <button type="button" class="crap-toggle active" data-rule="contrast">◐ التباين (Contrast)</button>
+        <button type="button" class="crap-toggle active" data-rule="repetition">❐ التكرار (Repetition)</button>
+        <button type="button" class="crap-toggle active" data-rule="alignment">≣ المحاذاة (Alignment)</button>
+        <button type="button" class="crap-toggle active" data-rule="proximity">⊞ التقارب (Proximity)</button>
+      </div>
+
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:20px;">
+        <button type="button" class="btn btn-primary btn-sm" id="crapAllOn">تفعيل الكل</button>
+        <button type="button" class="btn btn-outline btn-sm" id="crapAllOff">تعطيل الكل (قبل)</button>
+      </div>
+
+      <p id="crapStatus" style="text-align:center;font-weight:700;color:var(--brand-primary);margin-bottom:20px;"></p>
+
+      <div class="crap-stage has-contrast has-repetition has-alignment has-proximity" id="crapStage">
+        <div class="crap-demo-grid">
+          <div class="crap-demo-card">
+            <h3>1. التباين (Contrast)</h3>
+            <p>اختلاف الحجم واللون يجعل العنوان الأساسي بارزًا ويساعد المستخدم على قراءة المهم فورًا.</p>
+          </div>
+          <div class="crap-demo-card">
+            <h3>2. التكرار (Repetition)</h3>
+            <p>توحيد شكل البطاقات والزوايا والألوان يخلق هوية متماسكة عبر كل صفحات الموقع.</p>
+          </div>
+          <div class="crap-demo-card">
+            <h3>3. المحاذاة (Alignment)</h3>
+            <p>محاذاة النصوص لليمين في الواجهات العربية تجعل العين تتحرك بسلاسة بدون مجهود.</p>
+          </div>
+          <div class="crap-demo-card">
+            <h3>4. التقارب (Proximity)</h3>
+            <p>وجود مسافات مدروسة بين المجموعات يمنع التداخل ويوضح علاقة كل عنوان بوصفه.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/crap.js"></script>
+</body>
+</html>
