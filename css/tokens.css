@@ -1,0 +1,100 @@
+/* ==========================================================
+   UX LAB — DESIGN TOKENS (Light & Dark Themes)
+   Modern Glassmorphism + Editorial Bento System
+   ========================================================== */
+
+:root {
+  /* Brand Palette (Customizable dynamically from admin.html) */
+  --brand-primary: #0d9488;
+  --brand-primary-dark: #0f766e;
+  --brand-primary-light: #2dd4bf;
+  --brand-secondary: #0f172a;
+  --brand-accent: #6366f1;
+  --brand-warm: #f59e0b;
+  --brand-danger: #ef4444;
+  --brand-success: #10b981;
+
+  /* Light Mode Surfaces */
+  --bg-page: #f4f7fb;
+  --bg-surface: #ffffff;
+  --bg-surface-soft: #eef3f9;
+  --bg-glass: rgba(255, 255, 255, 0.78);
+  --bg-glass-strong: rgba(255, 255, 255, 0.92);
+  --bg-hero: linear-gradient(135deg, #071b2e 0%, #0d3b4c 52%, #0d6e66 100%);
+
+  /* Text */
+  --text-main: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-inverse: #f8fafc;
+
+  /* Borders & Dividers */
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(13, 148, 136, 0.28);
+  --border-glass: rgba(255, 255, 255, 0.55);
+
+  /* Shadows */
+  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 22px 55px rgba(15, 23, 42, 0.13);
+  --shadow-glow: 0 14px 36px rgba(13, 148, 136, 0.24);
+
+  /* Typography */
+  --font-display: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+  --font-body: 'IBM Plex Sans Arabic', 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+  --reader-font-size: 16px;
+
+  /* Radii */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --container-max: 1220px;
+  --container-narrow: 920px;
+  --header-height: 72px;
+
+  /* Safe areas for Xiaomi / iPhone / notched devices */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 0.18s;
+  --dur-base: 0.32s;
+  --dur-slow: 0.62s;
+
+  color-scheme: light;
+}
+
+/* Dark Mode */
+[data-theme="dark"] {
+  --bg-page: #07101d;
+  --bg-surface: #0e1a2b;
+  --bg-surface-soft: #132238;
+  --bg-glass: rgba(14, 26, 43, 0.78);
+  --bg-glass-strong: rgba(14, 26, 43, 0.94);
+  --bg-hero: linear-gradient(135deg, #040d18 0%, #092435 50%, #0a4d4a 100%);
+
+  --text-main: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-inverse: #07101d;
+
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(45, 212, 191, 0.34);
+  --border-glass: rgba(148, 163, 184, 0.16);
+
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 14px 36px rgba(45, 212, 191, 0.16);
+
+  color-scheme: dark;
+}
