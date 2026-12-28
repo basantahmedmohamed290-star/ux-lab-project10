@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>لوحة التحكم والإعدادات | UX Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <section class="page-hero-compact">
+    <div class="container">
+      <span class="hero-badge"><span class="hero-dot"></span> تحكم كامل في كل أجزاء الموقع • <span id="cloudSyncBadge">☁️ جاري الاتصال...</span></span>
+      <h1>لوحة التحكم والإعدادات</h1>
+      <p>عدّل المقالات، أسماء وترتيب أعضاء الفريق، الألوان، بيانات Google vs Yahoo، ودورة PDCA — وتُحفظ فورًا وتنعكس في كل الصفحات.</p>
+    </div>
+  </section>
+
+  <main class="section-block">
+    <div class="container">
+      <!-- Live Stats -->
+      <section class="stats-grid">
+        <div class="stat-tile"><span>إجمالي المقالات</span><strong id="statArticles">0</strong></div>
+        <div class="stat-tile"><span>أعضاء الفريق</span><strong id="statTeam">0</strong></div>
+        <div class="stat-tile"><span>إجمالي المشاهدات</span><strong id="statViews">0</strong></div>
+        <div class="stat-tile"><span>عدد الزوار</span><strong id="statVisitors">0</strong></div>
+      </section>
+
+      <!-- Tabs -->
+      <div class="admin-tabs" role="tablist">
+        <button type="button" class="admin-tab active" data-tab="panel-team">👥 الفريق والترتيب</button>
+        <button type="button" class="admin-tab" data-tab="panel-articles">📝 المقالات والترتيب</button>
+        <button type="button" class="admin-tab" data-tab="panel-settings">🎨 إعدادات الموقع</button>
+        <button type="button" class="admin-tab" data-tab="panel-project">📊 بيانات البحث و PDCA</button>
+        <button type="button" class="admin-tab" data-tab="panel-backup">💾 النسخ الاحتياطي</button>
+      </div>
+
+      <!-- TEAM TAB (RENAME + REORDER) -->
+      <section class="admin-panel active" id="panel-team">
+        <div class="surface-card admin-card">
+          <h2 style="margin-bottom:16px;">إضافة / تعديل عضو في الفريق</h2>
+          <form id="teamForm" class="form-grid">
+            <div class="form-group">
+              <label for="tmName">اسم الطالب / العضو</label>
+              <input type="text" id="tmName" placeholder="اكتب الاسم الكامل" required>
+            </div>
+            <div class="form-group">
+              <label for="tmRole">الدور أو التخصص</label>
+              <input type="text" id="tmRole" placeholder="مثلاً: مبادئ التصميم CRAP" required>
+            </div>
+            <div class="form-group full">
+              <label for="tmTask">وصف المهمة</label>
+              <textarea id="tmTask" placeholder="اكتب مهمة الطالب في المشروع العاشر" required></textarea>
+            </div>
+            <div class="form-group">
+              <label for="tmAvatar">رابط الصورة (اختياري)</label>
+              <input type="text" id="tmAvatar" placeholder="https://... أو ارفع صورة بالأسفل">
+            </div>
+            <div class="form-group">
+              <label for="tmAvatarFile">أو رفع صورة من الجهاز</label>
+              <input type="file" id="tmAvatarFile" accept="image/*">
+            </div>
+            <div class="form-group full" style="flex-direction:row;flex-wrap:wrap;gap:10px;">
+              <button type="submit" class="btn btn-primary" id="tmSubmitBtn">➕ إضافة عضو للفريق</button>
+              <button type="button" class="btn btn-outline" id="tmCancelBtn" style="display:none;">إلغاء التعديل</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="surface-card admin-card">
+          <h2 style="margin-bottom:6px;">قائمة الفريق وترتيب الظهور</h2>
+          <p style="margin-bottom:18px;font-size:0.9rem;">استخدم أزرار (↑ ↓) لتغيير الترتيب الذي سيظهر في صفحة «فريق العمل» فورًا.</p>
+          <div id="adminTeamList"></div>
+        </div>
+      </section>
+
+      <!-- ARTICLES TAB -->
+      <section class="admin-panel" id="panel-articles">
+        <div class="surface-card admin-card">
+          <h2 style="margin-bottom:16px;">إضافة / تعديل مقال</h2>
+          <form id="articleForm" class="form-grid">
+            <div class="form-group">
+              <label for="artTitle">عنوان المقال</label>
+              <input type="text" id="artTitle" placeholder="عنوان المقال" required>
+            </div>
+            <div class="form-group">
+              <label for="artCategory">التصنيف</label>
+              <select id="artCategory" required>
+                <option value="frontend">الواجهة الأمامية</option>
+                <option value="ux">تجربة المستخدم</option>
+                <option value="crap">مبادئ CRAP</option>
+                <option value="pdca">التقييم و PDCA</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="artDesc">وصف مختصر</label>
+              <textarea id="artDesc" placeholder="ملخص يظهر في الكارت" required></textarea>
+            </div>
+            <div class="form-group full">
+              <label for="artContent">المحتوى الكامل (استخدم ## للعنوان الفرعي)</label>
+              <textarea id="artContent" rows="6" placeholder="اكتب تفاصيل المقال هنا..." required></textarea>
+            </div>
+            <div class="form-group">
+              <label for="artImage">رابط الصورة</label>
+              <input type="text" id="artImage" placeholder="assets/images/... أو https://...">
+            </div>
+            <div class="form-group">
+              <label for="artImageFile">أو رفع صورة من الجهاز</label>
+              <input type="file" id="artImageFile" accept="image/*">
+            </div>
+            <div class="form-group full">
+              <img id="artImgPreview" class="img-preview-box" alt="معاينة الصورة" style="display:none;">
+            </div>
+            <div class="form-group full" style="flex-direction:row;flex-wrap:wrap;gap:10px;">
+              <button type="submit" class="btn btn-primary" id="artSubmitBtn">➕ إضافة المقال</button>
+              <button type="button" class="btn btn-outline" id="artCancelBtn" style="display:none;">إلغاء التعديل</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="surface-card admin-card">
+          <div class="toolbar-row">
+            <h2>إدارة وترتيب المقالات</h2>
+            <div class="search-wrap" style="max-width:300px;">
+              <span class="search-icon">🔍</span>
+              <input type="search" id="adminArticleSearch" placeholder="ابحث في المقالات...">
+            </div>
+          </div>
+          <div class="admin-list-grid" id="adminArticlesList"></div>
+        </div>
+      </section>
+
+      <!-- SITE SETTINGS TAB -->
+      <section class="admin-panel" id="panel-settings">
+        <div class="surface-card admin-card">
+          <h2 style="margin-bottom:16px;">إعدادات الهوية والألوان والنصوص</h2>
+          <form id="settingsForm" class="form-grid">
+            <div class="form-group">
+              <label for="setSiteName">اسم الموقع / المشروع</label>
+              <input type="text" id="setSiteName" required>
+            </div>
+            <div class="form-group">
+              <label for="setTagline">الوصف القصير أسفل الشعار</label>
+              <input type="text" id="setTagline" required>
+            </div>
+            <div class="form-group">
+              <label for="setColor">اللون الرئيسي للموقع</label>
+              <input type="color" id="setColor" style="padding:4px;cursor:pointer;">
+            </div>
+            <div class="form-group">
+              <label for="setFormsUrl">رابط استبيان Microsoft 365 Forms</label>
+              <input type="url" id="setFormsUrl" placeholder="https://forms.office.com/...">
+            </div>
+            <div class="form-group">
+              <label for="setHeroBadge">شارة أعلى الـ Hero</label>
+              <input type="text" id="setHeroBadge">
+            </div>
+            <div class="form-group">
+              <label for="setHeroTop">السطر الأول من العنوان الرئيسي</label>
+              <input type="text" id="setHeroTop">
+            </div>
+            <div class="form-group full">
+              <label for="setHeroHighlight">السطر الملوّن من العنوان الرئيسي</label>
+              <input type="text" id="setHeroHighlight">
+            </div>
+            <div class="form-group full">
+              <label for="setHeroDesc">وصف الـ Hero</label>
+              <textarea id="setHeroDesc"></textarea>
+            </div>
+            <div class="form-group full">
+              <label for="setFooter">نص حقوق الـ Footer</label>
+              <input type="text" id="setFooter">
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary">💾 حفظ الإعدادات وتطبيقها</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- PROJECT 10 DATA TAB -->
+      <section class="admin-panel" id="panel-project">
+        <div class="surface-card admin-card">
+          <h2 style="margin-bottom:16px;">بيانات البحث التفاعلي (طالب 2، 4، 5)</h2>
+          <form id="projectDataForm" class="form-grid">
+            <h3 class="form-group full" style="color:var(--brand-primary);">شخصية المستخدم (User Persona — طالب 2)</h3>
+            <div class="form-group"><label for="pName">الاسم والوصف</label><input type="text" id="pName"></div>
+            <div class="form-group"><label for="pDevice">الجهاز المستخدم</label><input type="text" id="pDevice"></div>
+            <div class="form-group"><label for="pGoal">الهدف</label><input type="text" id="pGoal"></div>
+            <div class="form-group"><label for="pPain">المشكلة</label><input type="text" id="pPain"></div>
+            <div class="form-group"><label for="pCount">عدد المشاركين (5–10)</label><input type="number" id="pCount" min="1" max="100"></div>
+            <div class="form-group full"><label for="pSummary">ملخص نتائج الاستبيان</label><textarea id="pSummary"></textarea></div>
+
+            <h3 class="form-group full" style="color:var(--brand-primary);margin-top:10px;">أرقام مقارنة Google vs Yahoo (طالب 4)</h3>
+            <div class="form-group"><label for="g0">سرعة التحميل — Google (%)</label><input type="number" id="g0" min="0" max="100"></div>
+            <div class="form-group"><label for="y0">سرعة التحميل — Yahoo (%)</label><input type="number" id="y0" min="0" max="100"></div>
+            <div class="form-group"><label for="g1">سهولة التنقل — Google (%)</label><input type="number" id="g1" min="0" max="100"></div>
+            <div class="form-group"><label for="y1">سهولة التنقل — Yahoo (%)</label><input type="number" id="y1" min="0" max="100"></div>
+            <div class="form-group"><label for="g2">الاستجابة — Google (%)</label><input type="number" id="g2" min="0" max="100"></div>
+            <div class="form-group"><label for="y2">الاستجابة — Yahoo (%)</label><input type="number" id="y2" min="0" max="100"></div>
+            <div class="form-group"><label for="g3">التغذية الراجعة — Google (%)</label><input type="number" id="g3" min="0" max="100"></div>
+            <div class="form-group"><label for="y3">التغذية الراجعة — Yahoo (%)</label><input type="number" id="y3" min="0" max="100"></div>
+            <div class="form-group full"><label for="cmpSuggestions">الاقتراحات والتوصيات</label><textarea id="cmpSuggestions"></textarea></div>
+
+            <h3 class="form-group full" style="color:var(--brand-primary);margin-top:10px;">دورة التحسين المستمر PDCA (طالب 5)</h3>
+            <div class="form-group"><label for="pdcaSiteInput">اسم الموقع التعليمي المختار</label><input type="text" id="pdcaSiteInput"></div>
+            <div class="form-group"><label for="pdcaShotInput">رابط لقطة الشاشة</label><input type="text" id="pdcaShotInput"></div>
+            <div class="form-group full"><label for="pdcaShotFile">أو رفع لقطة شاشة من الجهاز</label><input type="file" id="pdcaShotFile" accept="image/*"></div>
+            <div class="form-group"><label for="pdcaPlanInput">1. خطّط (Plan)</label><textarea id="pdcaPlanInput"></textarea></div>
+            <div class="form-group"><label for="pdcaDoInput">2. نفّذ (Do)</label><textarea id="pdcaDoInput"></textarea></div>
+            <div class="form-group"><label for="pdcaCheckInput">3. تحقّق (Check)</label><textarea id="pdcaCheckInput"></textarea></div>
+            <div class="form-group"><label for="pdcaActInput">4. طوّر (Act)</label><textarea id="pdcaActInput"></textarea></div>
+            <div class="form-group full"><label for="pdcaImpactInput">أثر ذلك في رضا المستخدمين (جملتان)</label><textarea id="pdcaImpactInput"></textarea></div>
+
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary">💾 حفظ بيانات البحث والمقارنة و PDCA</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- BACKUP TAB -->
+      <section class="admin-panel" id="panel-backup">
+        <div class="surface-card admin-card">
+          <h2 style="margin-bottom:10px;">النسخ الاحتياطي ونقل البيانات بين الأجهزة</h2>
+          <p style="margin-bottom:20px;">لأن التعديلات تُحفظ محليًا في متصفحك (`localStorage`)، يمكنك تصدير نسخة JSON واستيرادها على أي موبايل أو كمبيوتر آخر.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+            <button type="button" class="btn btn-primary" id="exportJsonBtn">⬇️ تصدير نسخة JSON</button>
+            <label class="btn btn-soft" style="cursor:pointer;">
+              ⬆️ استيراد نسخة JSON
+              <input type="file" id="importJsonInput" accept="application/json" style="display:none;">
+            </label>
+            <button type="button" class="btn btn-danger" id="resetAllBtn">↺ استعادة البيانات الافتراضية</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
