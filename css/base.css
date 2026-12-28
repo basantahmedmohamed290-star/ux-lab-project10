@@ -1,0 +1,218 @@
+/* ==========================================================
+   UX LAB — BASE, RESET & UNIVERSAL RESPONSIVE FOUNDATION
+   Engineered for Mobile (320px+), Xiaomi/MIUI/HyperOS,
+   Samsung, iPhone, Tablet, Laptop & Ultrawide Desktop
+   ========================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  direction: rtl;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.75;
+  min-height: 100svh;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--dur-base) var(--ease-out),
+              color var(--dur-base) var(--ease-out);
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+  padding-bottom: var(--safe-bottom);
+}
+
+/* Subtle Ambient Mesh Backdrop */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(600px circle at 88% 8%, rgba(13, 148, 136, 0.08), transparent 60%),
+    radial-gradient(520px circle at 10% 35%, rgba(99, 102, 241, 0.07), transparent 60%),
+    radial-gradient(460px circle at 65% 88%, rgba(45, 212, 191, 0.06), transparent 60%);
+}
+
+[data-theme="dark"] body::before {
+  background:
+    radial-gradient(640px circle at 88% 6%, rgba(45, 212, 191, 0.12), transparent 60%),
+    radial-gradient(560px circle at 12% 38%, rgba(99, 102, 241, 0.12), transparent 60%),
+    radial-gradient(500px circle at 70% 90%, rgba(16, 185, 129, 0.09), transparent 60%);
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+  line-height: 1.38;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.01em;
+}
+
+p {
+  color: var(--text-secondary);
+}
+
+img, svg, video, canvas {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 1rem;
+  color: inherit;
+  touch-action: manipulation;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--brand-primary-light);
+  outline-offset: 2px;
+}
+
+.container {
+  width: min(100% - clamp(24px, 6vw, 64px), var(--container-max));
+  margin-inline: auto;
+}
+
+.container-narrow {
+  width: min(100% - clamp(24px, 6vw, 64px), var(--container-narrow));
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Fluid Text Utilities */
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(13, 148, 136, 0.11);
+  color: var(--brand-primary-dark);
+  border: 1px solid rgba(13, 148, 136, 0.22);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 14px;
+}
+
+[data-theme="dark"] .section-eyebrow {
+  color: var(--brand-primary-light);
+  background: rgba(45, 212, 191, 0.12);
+  border-color: rgba(45, 212, 191, 0.25);
+}
+
+.section-heading {
+  margin-bottom: clamp(22px, 4vw, 38px);
+}
+
+.section-heading.center {
+  text-align: center;
+}
+
+.section-heading h2 {
+  font-size: clamp(1.55rem, 3.2vw, 2.35rem);
+  margin-bottom: 10px;
+}
+
+.section-heading p {
+  font-size: clamp(0.95rem, 1.5vw, 1.08rem);
+  max-width: 660px;
+}
+
+.section-heading.center p {
+  margin-inline: auto;
+}
+
+.section-block {
+  padding-block: clamp(44px, 6.5vw, 84px);
+}
+
+/* Scroll Reveal (60fps GPU transform + opacity) */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition: opacity var(--dur-slow) var(--ease-out),
+              transform var(--dur-slow) var(--ease-out);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-delay-1 { transition-delay: 0.07s; }
+.reveal-delay-2 { transition-delay: 0.14s; }
+.reveal-delay-3 { transition-delay: 0.21s; }
+.reveal-delay-4 { transition-delay: 0.28s; }
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Scrollbar Polish */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-surface-soft);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(13, 148, 136, 0.45);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-primary);
+}
