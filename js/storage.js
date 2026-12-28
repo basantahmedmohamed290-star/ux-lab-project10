@@ -147,31 +147,35 @@
   }
 
   async function syncVisitorCount() {
-    let localCount = Number(localStorage.getItem(VISITORS_KEY) || 124);
+    let localCount = Number(localStorage.getItem(VISITORS_KEY) || 0);
     try {
-      const res = await fetch(SUPABASE_URL + "/rest/v1/uxlab_visitors?id=eq.main&select=count", {
-        headers: SB_HEADERS
-      });
-      if (!res.ok) return localCount;
-      const rows = await res.json();
-      if (rows && rows.length) {
-        let count = Number(rows[0].count || 124);
-        if (!sessionStorage.getItem(SESSION_KEY)) {
-          count += 1;
-          sessionStorage.setItem(SESSION_KEY, "1");
-          await fetch(SUPABASE_URL + "/rest/v1/uxlab_visitors?id=eq.main", {
-            method: "PATCH",
-            headers: { ...SB_HEADERS, Prefer: "return=minimal" },
-            body: JSON.stringify({ count })
-          });
-        }
-        localStorage.setItem(VISITORS_KEY, String(count));
-        const el = document.getElementById("visitorCount");
-        if (el) el.textContent = count.toLocaleString("en-US");
-        const statEl = document.getElementById("statVisitors");
-        if (statEl) statEl.textContent = count.toLocaleString("en-US");
-        return count;
+      const alreadyCounted = sessionStorage.getItem(SESSION_KEY) === "1";
+      let count = localCount;
+
+      if (!alreadyCounted) {
+        const rpcRes = await fetch(SUPABASE_URL + "/rest/v1/rpc/increment_uxlab_visitors", {
+          method: "POST",
+          headers: SB_HEADERS,
+          body: "{}"
+        });
+        if (!rpcRes.ok) return localCount;
+        count = Number(await rpcRes.json());
+        sessionStorage.setItem(SESSION_KEY, "1");
+      } else {
+        const res = await fetch(SUPABASE_URL + "/rest/v1/uxlab_visitors?id=eq.main&select=count", {
+          headers: SB_HEADERS
+        });
+        if (!res.ok) return localCount;
+        const rows = await res.json();
+        count = rows && rows.length ? Number(rows[0].count || 0) : 0;
       }
+
+      localStorage.setItem(VISITORS_KEY, String(count));
+      const el = document.getElementById("visitorCount");
+      if (el) el.textContent = count.toLocaleString("en-US");
+      const statEl = document.getElementById("statVisitors");
+      if (statEl) statEl.textContent = count.toLocaleString("en-US");
+      return count;
     } catch {
       // fallback to local
     }
@@ -259,16 +263,7 @@
   }
 
   function getVisitorCount() {
-    let count = Number(localStorage.getItem(VISITORS_KEY) || 124);
-    try {
-      if (!sessionStorage.getItem(SESSION_KEY)) {
-        count += 1;
-        localStorage.setItem(VISITORS_KEY, String(count));
-      }
-    } catch {
-      count += 1;
-    }
-    return count;
+    return Number(localStorage.getItem(VISITORS_KEY) || 0);
   }
 
   function getTheme() {
