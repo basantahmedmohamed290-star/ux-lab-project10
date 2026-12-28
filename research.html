@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>البحث التقني والمهام | UX Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <section class="page-hero-compact">
+    <div class="container">
+      <span class="hero-badge"><span class="hero-dot"></span> الفصل 3 (3-3) والفصل 4 (4-1 إلى 4-4)</span>
+      <h1>البحث التقني وتطبيق المهام الخمس</h1>
+      <p>إلى أي مدى يساعد تطبيق دورة التحسين المستمر (PDCA) على تحسين رضا المستخدمين عن واجهة ويب بسيطة مبنية بـ HTML وCSS وJavaScript؟</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="research-layout">
+      <aside class="surface-card toc-sidebar" aria-label="فهرس البحث">
+        <h3>محتويات البحث</h3>
+        <nav class="toc-list">
+          <a href="#q1" class="active">01 • تقنيات الواجهة (طالب 1)</a>
+          <a href="#q2">02 • Persona و Wireframe (طالب 2)</a>
+          <a href="#q3">03 • مبادئ CRAP (طالب 3)</a>
+          <a href="#q4">04 • التقييم و Google vs Yahoo (طالب 4)</a>
+          <a href="#q5">05 • دورة PDCA (طالب 5)</a>
+          <a href="#refs">06 • المراجع العلمية</a>
+        </nav>
+      </aside>
+
+      <div>
+        <div class="surface-card reader-tools">
+          <strong>أدوات القراءة المريحة:</strong>
+          <div class="font-controls">
+            <button type="button" class="btn btn-soft btn-sm" id="resFontDec">A−</button>
+            <button type="button" class="btn btn-soft btn-sm" id="resFontReset">A</button>
+            <button type="button" class="btn btn-soft btn-sm" id="resFontInc">A+</button>
+          </div>
+        </div>
+
+        <div class="research-stack">
+          <!-- Q1 + Student 1 -->
+          <section class="surface-card research-card reveal" id="q1">
+            <h2><span class="badge">سؤال 1 • طالب 1</span> وظيفة HTML وCSS وJavaScript</h2>
+            <p>تتعاون ثلاث تقنيات أساسية لبناء أي صفحة ويب حديثة، وكل تقنية لها مسؤولية مستقلة:</p>
+            <div class="lab-grid-3">
+              <div class="layer-box">
+                <h3>🧱 HTML (البنية)</h3>
+                <p>تحمّل العناوين، الفقرات، الصور، الروابط، والأزرار.</p>
+              </div>
+              <div class="layer-box">
+                <h3>🎨 CSS (المظهر)</h3>
+                <p>تضبط الألوان، الخطوط، التجاوب، الأشكال، والأنيميشن.</p>
+              </div>
+              <div class="layer-box">
+                <h3>⚡ JavaScript (السلوك)</h3>
+                <p>تضيف التفاعل الحي، تغيير النصوص، البحث، وحفظ البيانات.</p>
+              </div>
+            </div>
+
+            <div class="sandbox-preview" id="s1Preview">
+              <span class="badge badge-indigo">ديمو حي — مهمة طالب 1</span>
+              <img src="assets/images/article-frontend.jpg" alt="مثال صورة في صفحة طالب 1" style="width:100%;max-width:340px;aspect-ratio:16/10;object-fit:cover;border-radius:12px;">
+              <h3>مرحبًا بك في صفحتي التفاعلية!</h3>
+              <p id="s1DynamicText">اضغط الزر بالأسفل لاختبار تغيير النص باستخدام JavaScript.</p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" id="s1ChangeBtn">غيّر النص بـ JavaScript</button>
+                <button type="button" class="btn btn-outline btn-sm" id="s1ToggleCss">معاينة بدون CSS</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Q2 + Student 2 -->
+          <section class="surface-card research-card reveal" id="q2">
+            <h2><span class="badge">سؤال 2 • طالب 2</span> شخصية المستخدم والمخطط الهيكلي</h2>
+            <p>تُساعد <strong>شخصية المستخدم (User Persona)</strong> في فهم أهداف المستخدمين وتحدياتهم من واقع الاستبيان، بينما يحوّل <strong>المخطط الهيكلي (Wireframe)</strong> هذا الفهم إلى تخطيط واضح قبل البدء في البرمجة.</p>
+
+            <div class="persona-grid">
+              <div class="persona-card" id="personaDetails"></div>
+              <div class="wireframe-box" aria-label="مخطط هيكلي Wireframe">
+                <div class="wf-bar">Header — الشعار + القائمة + الوضع الليلي</div>
+                <div class="wf-hero">Hero — عنوان واضح + وصف قصير + زر إجراء أساسي</div>
+                <div class="wf-row">
+                  <div>كارت 1</div>
+                  <div>كارت 2</div>
+                  <div>كارت 3</div>
+                </div>
+                <div class="wf-bar">Footer — حقوق المشروع وروابط الصفحات</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Q3 + Student 3 -->
+          <section class="surface-card research-card reveal" id="q3">
+            <h2><span class="badge">سؤال 3 • طالب 3</span> أثر مبادئ CRAP الأربعة</h2>
+            <p>يرفع تطبيق مبادئ <strong>CRAP</strong> من جودة الشكل البصري وسرعة فهم المحتوى:</p>
+            <ul>
+              <li><strong>التباين (Contrast):</strong> إبراز العناوين والأزرار الأساسية لالتقاط عين القارئ فورًا.</li>
+              <li><strong>التكرار (Repetition):</strong> توحيد الألوان والحواف والأيقونات لبناء هوية متماسكة.</li>
+              <li><strong>المحاذاة (Alignment):</strong> تنظيم العناصر بصريًا بما يلائم القراءة العربية (RTL).</li>
+              <li><strong>التقارب (Proximity):</strong> جمع العناصر المرتبطة معًا وتوفير مسافات مريحة بين الأقسام.</li>
+            </ul>
+            <div style="margin-top:16px;">
+              <a href="crap.html" class="btn btn-primary btn-sm">افتح صفحة تجربة CRAP التفاعلية (قبل/بعد) ←</a>
+            </div>
+          </section>
+
+          <!-- Q4 + Student 4 -->
+          <section class="surface-card research-card reveal" id="q4">
+            <h2><span class="badge">سؤال 4 • طالب 4</span> التقييم الكمي والنوعي (Google vs Yahoo)</h2>
+            <p>الجمع بين <strong>مقياس كمي</strong> (مثل زمن التحميل بالمللي ثانية) و<strong>مقياس نوعي</strong> (مثل استبيان رأي قصير عن سهولة التنقل) يمنحنا صورة دقيقة للحكم على نجاح الموقع.</p>
+
+            <div class="chart-bars" id="comparisonChart"></div>
+            <div class="lab-grid-3" id="comparisonNotes" style="margin-top:20px;"></div>
+          </section>
+
+          <!-- Q5 + Student 5 -->
+          <section class="surface-card research-card reveal" id="q5">
+            <h2><span class="badge">سؤال 5 • طالب 5</span> دورة التحسين المستمر PDCA</h2>
+            <p id="pdcaSiteName" style="font-weight:700;color:var(--brand-primary);"></p>
+
+            <div class="pdca-tabs">
+              <button type="button" class="pdca-tab active" data-step="plan"><span>P</span>خطّط</button>
+              <button type="button" class="pdca-tab" data-step="do"><span>D</span>نفّذ</button>
+              <button type="button" class="pdca-tab" data-step="check"><span>C</span>تحقّق</button>
+              <button type="button" class="pdca-tab" data-step="act"><span>A</span>طوّر</button>
+            </div>
+
+            <div class="pdca-panel" id="pdcaPanel"></div>
+
+            <div class="layer-box" style="margin-top:16px;">
+              <h4>أثر الدورة في رضا المستخدمين:</h4>
+              <p id="pdcaImpact"></p>
+            </div>
+
+            <figure class="pdca-shot">
+              <img id="pdcaShotImg" src="assets/images/pdca-screenshot-sample.jpg" alt="لقطة شاشة المشكلة المقترحة للتعديل" loading="lazy">
+            </figure>
+          </section>
+
+          <!-- References -->
+          <section class="surface-card research-card reveal" id="refs">
+            <h2><span class="badge badge-indigo">06</span> المراجع والمصادر العلمية</h2>
+            <div class="references-grid">
+              <div class="ref-card">
+                <h3>MDN — HTML/CSS/JS</h3>
+                <p>المرجع الرسمي لتقنيات الواجهة الأمامية وبناء الصفحات المتجاوبة.</p>
+                <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank" rel="noopener noreferrer">زيارة المصدر ↗</a>
+              </div>
+              <div class="ref-card">
+                <h3>Nielsen Norman Group — UX</h3>
+                <p>أبحاث مبادئ تجربة المستخدم، الشخصيات، والمخططات الهيكلية.</p>
+                <a href="https://www.nngroup.com/articles/" target="_blank" rel="noopener noreferrer">زيارة المصدر ↗</a>
+              </div>
+              <div class="ref-card">
+                <h3>W3C — Accessibility</h3>
+                <p>إرشادات التباين وسهولة الاستخدام والوصول الشامل لجميع المستخدمين.</p>
+                <a href="https://www.w3.org/WAI/" target="_blank" rel="noopener noreferrer">زيارة المصدر ↗</a>
+              </div>
+              <div class="ref-card">
+                <h3>ASQ — PDCA Cycle</h3>
+                <p>شرح علمي لدورة خطط – نفّذ – تحقّق – طوّر للتحسين المستمر.</p>
+                <a href="https://asq.org/quality-resources/pdca-cycle" target="_blank" rel="noopener noreferrer">زيارة المصدر ↗</a>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/research.js"></script>
+</body>
+</html>
