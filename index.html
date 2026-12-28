@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>UX Lab — المشروع العاشر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero-section">
+      <div class="hero-orb hero-orb--one"></div>
+      <div class="hero-orb hero-orb--two"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-badge">
+            <span class="hero-dot"></span>
+            <span id="heroBadgeText">مادة البرمجة والذكاء الاصطناعي • PBL</span>
+          </div>
+          <h1>
+            <span id="heroTitleTop" style="color:#fff;background:none;">صمّم واجهة أذكى</span><br>
+            <span id="heroTitleHighlight">وقِس رضا المستخدمين</span>
+          </h1>
+          <p id="heroDesc">
+            منصة تفاعلية للمشروع العاشر تستكشف تقنيات الواجهة الأمامية (HTML / CSS / JS)، مبادئ CRAP، شخصية المستخدم والمخطط الهيكلي، وتقييم المواقع بدورة التحسين المستمر PDCA.
+          </p>
+          <div class="hero-actions">
+            <a href="research.html" class="btn btn-mint">استكشف البحث والمهام <span>←</span></a>
+            <a href="crap.html" class="btn btn-ghost">جرّب مبادئ CRAP</a>
+          </div>
+          <div class="hero-meta-row">
+            <div class="visitor-pill">
+              <span>👥 زوار المنصة:</span>
+              <strong id="visitorCount">0</strong>
+            </div>
+            <div class="visitor-pill">
+              <span>⚡ 60fps متجاوب لكل الأجهزة</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual-wrap">
+          <div class="hero-frame">
+            <img src="assets/images/hero-visual.jpg" alt="تصميم واجهات UX/UI حديثة">
+            <div class="hero-float-chip hero-float-chip--top">
+              <span>🎨</span> CRAP &amp; UX Lab
+            </div>
+            <div class="hero-float-chip hero-float-chip--bottom">
+              <span>🔄</span> دورة PDCA تفاعلية
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Overview of Project 10 -->
+    <section class="section-block">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <span class="section-eyebrow">المشروع العاشر • خريطة التعلّم</span>
+          <h2>كل متطلبات المشروع في تجربة تفاعلية واحدة</h2>
+          <p>موزعة بين 5 مهام واضحة قابلة للتجربة المباشرة والتعديل الكامل من لوحة الإعدادات.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="surface-card interactive bento-card bento-card--wide bento-card--highlight reveal">
+            <div class="bento-icon">❓</div>
+            <h3>السؤال البحثي المحوري</h3>
+            <p>
+              إلى أي مدى يساعد تطبيق دورة التحسين المستمر (PDCA) على تحسين رضا المستخدمين عن واجهة ويب بسيطة مبنية بـ HTML وCSS وJavaScript؟
+            </p>
+            <a href="research.html#q5" class="bento-link">شاهد الإجابة وتطبيق PDCA ←</a>
+          </article>
+
+          <article class="surface-card interactive bento-card bento-card--side reveal reveal-delay-1">
+            <div class="bento-icon">🧱</div>
+            <h3>طالب 1 • مختبر الواجهة الأمامية</h3>
+            <p>تجربة حية لفصل HTML (البنية) عن CSS (المظهر) عن JavaScript (السلوك) مع زر تفاعلي.</p>
+            <a href="research.html#q1" class="bento-link">جرّب المختبر الحي ←</a>
+          </article>
+
+          <article class="surface-card interactive bento-card bento-card--third reveal reveal-delay-1">
+            <div class="bento-icon">🧑‍💻</div>
+            <h3>طالب 2 • Persona &amp; Wireframe</h3>
+            <p>شخصية مستخدم مبنية على استبيان Microsoft 365 Forms ومخطط هيكلي واضح.</p>
+            <a href="research.html#q2" class="bento-link">اعرض الشخصية ←</a>
+          </article>
+
+          <article class="surface-card interactive bento-card bento-card--third reveal reveal-delay-2">
+            <div class="bento-icon">🎨</div>
+            <h3>طالب 3 • مبادئ CRAP</h3>
+            <p>تشغيل وتعطيل التباين والتكرار والمحاذاة والتقارب ومشاهدة الفرق فورًا.</p>
+            <a href="crap.html" class="bento-link">افتح تجربة CRAP ←</a>
+          </article>
+
+          <article class="surface-card interactive bento-card bento-card--third reveal reveal-delay-3">
+            <div class="bento-icon">📊</div>
+            <h3>طالب 4 • Google vs Yahoo</h3>
+            <p>مقارنة وتقييم كمي ونوعي مع رسم بياني تفاعلي قابل للتعديل من الإعدادات.</p>
+            <a href="research.html#q4" class="bento-link">اعرض الرسم البياني ←</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Article -->
+    <section class="container" style="margin-bottom:24px;">
+      <div id="featuredArticleWrap"></div>
+    </section>
+
+    <!-- Most Read (Fixed REAL views) -->
+    <section class="section-block">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <span class="section-eyebrow">POPULAR • قراءات حقيقية</span>
+          <h2>الأكثر قراءة</h2>
+          <p>تتحدث تلقائيًا مع كل فتح لأي مقال في المنصة.</p>
+        </div>
+        <div class="articles-grid" id="mostReadGrid"></div>
+      </div>
+    </section>
+
+    <!-- Latest Articles with Search & Filter -->
+    <section class="section-block" id="articles">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-eyebrow">مكتبة المقالات</span>
+          <h2>أحدث المقالات والشروحات</h2>
+          <p>ابحث فورًا أو صفِّ حسب التصنيف — وتقدر تعدّل وتضيف وترتّب المقالات من الإعدادات.</p>
+        </div>
+
+        <div class="toolbar-row reveal">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="search" id="searchInput" placeholder="ابحث عن مقال أو مفهوم..." aria-label="البحث عن مقال">
+          </div>
+          <div class="filter-pills" id="categoryFilters"></div>
+        </div>
+
+        <div class="articles-grid" id="articlesGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
