@@ -263,7 +263,7 @@
   }
 
   function getVisitorCount() {
-    return Number(localStorage.getItem(VISITORS_KEY) || 0);
+    return 0;
   }
 
   function getTheme() {
